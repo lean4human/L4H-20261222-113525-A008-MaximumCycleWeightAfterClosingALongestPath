@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cb9191b2d916b2503e1a0c83f62c49efcd1b3bfa165c1b6ad8c804c495309ceb",
-      "source": {
-        "revision": "9ca05b00294880b6130a2fed374f1ee0f0789a79",
-        "path": "README.md",
-        "sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, page 2, equation (1)",
-        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "Let $P$ be a longest path with $p$ edges and $C$ a longest cycle with $c$ edges in a finite simple $k$-connected graph, where $k\\ge 2$. Add an edge $f$ joining the endpoints of $P$ and duplicate every edge common to $P$ and $C$. Give $f$ weight $c-p$ and every other edge weight one. Every simple cycle in the resulting multigraph, including a cycle of two parallel edges, has total weight at most $c$.",
@@ -35,7 +23,43 @@
           "title": "闭合最长路后的最大圈权重",
           "value": "Lean 命题覆盖所得多重图中的所有圈，包括含闭合边的圈和平行边构成的两边圈。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Cycles with two parallel edges are included. The weight of the closing edge may be zero or negative.",
+        "correspondence": {
+          "conclusion": "The sum of integer weights over all tagged edges is at most the original longest-cycle length.",
+          "correspondence": "Distinct vertices and tagged edges encode simple multigraph cycles, including two parallel edges.",
+          "definitions": "The tag identifies an original edge, its extra copy on a shared edge, or the closing edge of the detour.",
+          "hypotheses": "The graph is at least two-connected and the designated path and cycle are longest in their respective classes.",
+          "reviewer": "site-review-h_sM9Fb5ZE-4SXfZRU5yZ2qWjbDesH26mV1o8jVtnw4",
+          "scope": "The full bound in equation one includes all cycles in the augmented multigraph.",
+          "source_statement": "Every cycle in the augmented multigraph has weight at most the longest-cycle length."
+        },
+        "dependencies": "Finite walks, edge membership, unordered endpoint pairs, finite sums and integer weights.",
+        "domains": "Finite simple graphs of vertex connectivity at least two, and cycles in the resulting labelled multigraph.",
+        "evidence": {
+          "audit_sha256": "c70325c892c741d58ec3f3a7bf01ea376b89d560479b143ce0754c54285ee6c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26abebdc0fe698ede2906e5ec49eeb682d202289bcdeae3e882d80af0d4e6b42"
+        },
+        "nonvacuity": "A triangle gives both longest walks and a two-edge cycle along a shared edge.",
+        "preparer": "site-publication-9ca05b00294880b6130a2fed374f1ee0f0789a79",
+        "reviewer": "site-review-h_sM9Fb5ZE-4SXfZRU5yZ2qWjbDesH26mV1o8jVtnw4",
+        "source_sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735",
+        "target_digest": "cb9191b2d916b2503e1a0c83f62c49efcd1b3bfa165c1b6ad8c804c495309ceb"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, page 2, equation (1)",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+        "revision": "9ca05b00294880b6130a2fed374f1ee0f0789a79",
+        "sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735"
+      },
+      "state": "ready",
+      "target_digest": "cb9191b2d916b2503e1a0c83f62c49efcd1b3bfa165c1b6ad8c804c495309ceb"
     }
   }
 }

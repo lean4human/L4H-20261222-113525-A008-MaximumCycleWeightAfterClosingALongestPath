@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For two vertices the unordered endpoint pair repeats but the tags must differ, so two parallel edges are allowed.",
+      "clause": "source-claim",
+      "conclusion": "Summing the integer edge weights bounds every tagged cycle by the original circumference.",
+      "definitions": "Tags zero, one and two respectively select an original edge, its common-edge duplicate and the new closing edge.",
+      "dependencies": "A cycle using the added edge opens to a path. Otherwise project to an ordinary cycle or a parallel pair.",
+      "hypotheses": "The graph has more than k vertices and remains connected after each deletion of fewer than k vertices. The two extremal walks are fixed before considering the tagged cycles.",
+      "nonvacuity": "Closing the extremal path provides an example of weight exactly the circumference.",
+      "quantifiers": "All lengths L at least two and every injective cyclic listing and legal edge tagging are quantified.",
+      "scope_and_credit": "Equation (1) in Section 2 precedes the contradiction and the proof does not need the bound of seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26abebdc0fe698ede2906e5ec49eeb682d202289bcdeae3e882d80af0d4e6b42",
+  "repository": "lean4human/L4H-20261222-113525-A008-MaximumCycleWeightAfterClosingALongestPath",
+  "reviewer_operation": "site-review-h_sM9Fb5ZE-4SXfZRU5yZ2qWjbDesH26mV1o8jVtnw4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All lengths L at least two and every injective cyclic listing and legal edge tagging are quantified. Tags zero, one and two respectively select an original edge, its common-edge duplicate and the new closing edge. The graph has more than k vertices and remains connected after each deletion of fewer than k vertices. The two extremal walks are fixed before considering the tagged cycles. Summing the integer edge weights bounds every tagged cycle by the original circumference.",
+  "source_digest": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735",
+  "target_id": "proposition"
+}
