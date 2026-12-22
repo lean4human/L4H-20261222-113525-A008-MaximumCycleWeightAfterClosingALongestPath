@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A008-MaximumCycleWeightAfterClosingALongestPath",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "cb9191b2d916b2503e1a0c83f62c49efcd1b3bfa165c1b6ad8c804c495309ceb",
+      "source": {
+        "revision": "9ca05b00294880b6130a2fed374f1ee0f0789a79",
+        "path": "README.md",
+        "sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, page 2, equation (1)",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be a longest path with $p$ edges and $C$ a longest cycle with $c$ edges in a finite simple $k$-connected graph, where $k\\ge 2$. Add an edge $f$ joining the endpoints of $P$ and duplicate every edge common to $P$ and $C$. Give $f$ weight $c-p$ and every other edge weight one. Every simple cycle in the resulting multigraph, including a cycle of two parallel edges, has total weight at most $c$.",
+          "title": "Maximum cycle weight after closing a longest path",
+          "value": "The target records the bound for every cycle, including parallel-edge cycles and cycles using the closing edge."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$，在有限 $k$ 连通简单图中，$P$ 是有 $p$ 条边的最长路，$C$ 是有 $c$ 条边的最长圈。添加连接 $P$ 两个端点的边 $f$，并将 $P$ 与 $C$ 的每条公共边复制一份。令 $f$ 的权重为 $c-p$，其余边的权重均为一。所得多重图中的每个简单圈，包括由两条平行边组成的圈，总权重至多为 $c$。",
+          "title": "闭合最长路后的最大圈权重",
+          "value": "Lean 命题覆盖所得多重图中的所有圈，包括含闭合边的圈和平行边构成的两边圈。"
+        }
+      }
+    }
+  }
 }
