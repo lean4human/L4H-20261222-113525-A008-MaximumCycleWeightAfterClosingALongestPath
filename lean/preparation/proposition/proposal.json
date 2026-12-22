@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\operatorname{wt}(D)\\le c$ for every cycle $D$ of $G\\prime$.",
+      "id": "source-claim",
+      "lean_fragment": "(∑ i : Fin L, if tag i = 2 then (C.length : ℤ) - (P.length : ℤ) else 1) ≤ (C.length : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9ca05b00294880b6130a2fed374f1ee0f0789a79",
+  "reading": {
+    "en": {
+      "contribution": "The target records the bound for every cycle, including parallel-edge cycles and cycles using the closing edge.",
+      "credit": "Xingzhi Zhan, arXiv preprint 2612.14683, version 1, December 2026.",
+      "motivation": "How does closing the longest path affect the maximum cycle weight?",
+      "statement": "Let $P$ be a longest path with $p$ edges and $C$ a longest cycle with $c$ edges in a finite simple $k$-connected graph, where $k\\ge 2$. Add an edge $f$ joining the endpoints of $P$ and duplicate every edge common to $P$ and $C$. Give $f$ weight $c-p$ and every other edge weight one. Every simple cycle in the resulting multigraph, including a cycle of two parallel edges, has total weight at most $c$.",
+      "title": "Maximum cycle weight after closing a longest path"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖所得多重图中的所有圈，包括含闭合边的圈和平行边构成的两边圈。",
+      "credit": "结论和证明见詹兴致的 arXiv 预印本第一版。",
+      "motivation": "将最长路闭合后，圈的最大权重如何变化？",
+      "statement": "设 $k\\ge 2$，在有限 $k$ 连通简单图中，$P$ 是有 $p$ 条边的最长路，$C$ 是有 $c$ 条边的最长圈。添加连接 $P$ 两个端点的边 $f$，并将 $P$ 与 $C$ 的每条公共边复制一份。令 $f$ 的权重为 $c-p$，其余边的权重均为一。所得多重图中的每个简单圈，包括由两条平行边组成的圈，总权重至多为 $c$。",
+      "title": "闭合最长路后的最大圈权重"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A008-MaximumCycleWeightAfterClosingALongestPath",
+  "review_scope": {
+    "boundary_cases": "Cycles with two parallel edges are included. The weight of the closing edge may be zero or negative.",
+    "correspondence": {
+      "conclusion": "The sum of integer weights over all tagged edges is at most the original longest-cycle length.",
+      "correspondence": "Distinct vertices and tagged edges encode simple multigraph cycles, including two parallel edges.",
+      "definitions": "The tag identifies an original edge, its extra copy on a shared edge, or the closing edge of the detour.",
+      "hypotheses": "The graph is at least two-connected and the designated path and cycle are longest in their respective classes.",
+      "reviewer": "site-review-h_sM9Fb5ZE-4SXfZRU5yZ2qWjbDesH26mV1o8jVtnw4",
+      "scope": "The full bound in equation one includes all cycles in the augmented multigraph.",
+      "source_statement": "Every cycle in the augmented multigraph has weight at most the longest-cycle length."
+    },
+    "dependencies": "Finite walks, edge membership, unordered endpoint pairs, finite sums and integer weights.",
+    "domains": "Finite simple graphs of vertex connectivity at least two, and cycles in the resulting labelled multigraph.",
+    "nonvacuity": "A triangle gives both longest walks and a two-edge cycle along a shared edge.",
+    "preparer": "site-publication-9ca05b00294880b6130a2fed374f1ee0f0789a79",
+    "reviewer": "site-review-h_sM9Fb5ZE-4SXfZRU5yZ2qWjbDesH26mV1o8jVtnw4",
+    "source_sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735",
+    "target_digest": "cb9191b2d916b2503e1a0c83f62c49efcd1b3bfa165c1b6ad8c804c495309ceb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, page 2, equation (1)",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+    "revision": "9ca05b00294880b6130a2fed374f1ee0f0789a79",
+    "sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735"
+  },
+  "source_digest": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735",
+  "sources": {
+    "README.md": {
+      "sha256": "51995de6b8c9625216c3ef633a3e928d43b811a8abdafff2cd4321e8bdd7c735"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\n/-- A finite simple graph is `k`-connected when it has more than `k` vertices and stays\nconnected after deleting any set of fewer than `k` vertices. -/\ndef ZhanLongest.IsKConnected {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  k < Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce ((↑S : Set V)ᶜ)).Connected\n\n/-- A detour is a path whose length is maximum among all paths of the graph. -/\ndef ZhanLongest.IsDetour {V : Type} {G : SimpleGraph V} {a b : V} (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ ∀ (c d : V) (Q : G.Walk c d), Q.IsPath → Q.length ≤ P.length\n\n/-- A cummerbund is a cycle whose length is maximum among all cycles of the graph. -/\ndef ZhanLongest.IsCummerbund {V : Type} {G : SimpleGraph V} {v : V} (C : G.Walk v v) : Prop :=\n  C.IsCycle ∧ ∀ (u : V) (D : G.Walk u u), D.IsCycle → D.length ≤ C.length\n\n/-- A tag distinguishes the original edge, the duplicate available on a common\nedge, and the one new edge joining the endpoints of the longest path. -/\ndef ZhanLongest.edgeAllowed {V : Type} {G : SimpleGraph V} {a b v : V}\n    (P : G.Walk a b) (C : G.Walk v v) (x y : V) (tag : Fin 3) : Prop :=\n  if tag = 0 then G.Adj x y\n  else if tag = 1 then s(x, y) ∈ P.edges ∧ s(x, y) ∈ C.edges\n  else s(x, y) = s(a, b)\n\n/-- The vertex after index i in a cyclic word of positive length. -/\ndef ZhanLongest.nextIndex {L : ℕ} (i : Fin L) : Fin L :=\n  ⟨(i.val + 1) % L, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (a b v : V) (P : G.Walk a b) (C : G.Walk v v),\n      ZhanLongest.IsDetour P → ZhanLongest.IsCummerbund C →\n      ∀ (L : ℕ), 2 ≤ L → ∀ (vertices : Fin L → V) (tag : Fin L → Fin 3),\n        Function.Injective vertices →\n        Function.Injective (fun i => (s(vertices i, vertices (ZhanLongest.nextIndex i)), tag i)) →\n        (∀ i, ZhanLongest.edgeAllowed P C (vertices i) (vertices (ZhanLongest.nextIndex i)) (tag i)) →\n        (∑ i : Fin L, if tag i = 2 then (C.length : ℤ) - (P.length : ℤ) else 1) ≤ (C.length : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "cb9191b2d916b2503e1a0c83f62c49efcd1b3bfa165c1b6ad8c804c495309ceb"
+  },
+  "target_id": "proposition"
+}
